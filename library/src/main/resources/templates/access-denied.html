@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Access Denied</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="error-page">
+        <h1>Access Denied</h1>
+        <p>Sorry <span th:text="${username}"></span>, you don't have permission to access this resource.</p>
+        <p>Your current roles: <span th:text="${roles}"></span></p>
+
+        <div class="actions">
+            <a th:href="@{/}" class="btn">Go Home</a>
+            <a th:href="@{/books}" class="btn btn-primary">View Books</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

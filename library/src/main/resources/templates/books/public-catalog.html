@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Public Book Catalog</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Public Book Catalog</h1>
+        <a th:href="@{/login}" class="btn">Login for Full Access</a>
+    </header>
+
+    <div class="books-grid">
+        <div th:each="book : ${books}" class="book-card">
+            <h3 th:text="${book.title}"></h3>
+            <p>by <span th:text="${book.author}"></span></p>
+            <p class="isbn">ISBN: <span th:text="${book.isbn}"></span></p>
+            <span class="availability available">Available</span>
+        </div>
+    </div>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/about}">About</a>
+        <a th:href="@{/login}">Login</a>
+    </nav>
+</div>
+</body>
+</html>

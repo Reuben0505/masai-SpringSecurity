@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Book Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Book Details</h1>
+    </header>
+
+    <div class="book-detail">
+        <h2 th:text="${book.title}"></h2>
+        <p><strong>Author:</strong> <span th:text="${book.author}"></span></p>
+        <p><strong>ISBN:</strong> <span th:text="${book.isbn}"></span></p>
+        <p><strong>Status:</strong>
+            <span th:text="${book.available ? 'Available' : 'Not Available'}"
+                  th:class="${book.available ? 'available' : 'unavailable'}"></span>
+        </p>
+
+        <div class="actions">
+            <form th:if="${book.available}" th:action="@{/books/{id}/reserve(id=${book.id})}" method="post" sec:authorize="hasRole('STUDENT')">
+                <button type="submit" class="btn btn-primary">Reserve This Book</button>
+            </form>
+            <a th:href="@{/books}" class="btn">Back to Books</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

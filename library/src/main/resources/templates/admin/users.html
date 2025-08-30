@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Reports - Admin Panel</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Admin Reports</h1>
+    </header>
+
+    <div class="reports-dashboard">
+        <div class="report-card">
+            <h3>Library Statistics</h3>
+            <p>Total Books: <span th:text="${totalBooks}"></span></p>
+            <p>Available Books: <span th:text="${availableBooks}"></span></p>
+            <p>Reserved Books: <span th:text="${totalBooks - availableBooks}"></span></p>
+        </div>
+
+        <div class="report-card">
+            <h3>User Statistics</h3>
+            <p>Total Users: <span th:text="${totalUsers}"></span></p>
+        </div>
+    </div>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/admin/users}">Users</a>
+    </nav>
+</div>
+</body>
+</html>

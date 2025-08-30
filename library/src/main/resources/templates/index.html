@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Library Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Welcome to Library Management System</h1>
+        <div class="user-info" sec:authorize="isAuthenticated()">
+            <span>Welcome, <span sec:authentication="name"></span>!</span>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </header>
+
+    <main>
+        <div sec:authorize="!isAuthenticated()">
+            <h2>Public Access</h2>
+            <p>Welcome to our library! Please explore our public catalog or login for full access.</p>
+            <div class="actions">
+                <a th:href="@{/books/public}" class="btn">Browse Public Catalog</a>
+                <a th:href="@{/login}" class="btn btn-primary">Login</a>
+            </div>
+        </div>
+
+        <div sec:authorize="isAuthenticated()">
+            <h2>Dashboard</h2>
+            <div class="dashboard">
+                <div class="card" sec:authorize="hasRole('STUDENT')">
+                    <h3>Books</h3>
+                    <a th:href="@{/books}">View All Books</a>
+                </div>
+                <div class="card" sec:authorize="hasRole('LIBRARIAN')">
+                    <h3>Library Management</h3>
+                    <a th:href="@{/books/add}">Add New Book</a><br>
+                    <a th:href="@{/reservations}">Manage Reservations</a>
+                </div>
+                <div class="card" sec:authorize="hasRole('ADMIN')">
+                    <h3>Administration</h3>
+                    <a th:href="@{/admin/users}">Manage Users</a><br>
+                    <a th:href="@{/admin/reports}">View Reports</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/about}">About</a>
+        <a th:href="@{/books/public}">Public Catalog</a>
+        <a th:href="@{/books}" sec:authorize="hasRole('STUDENT')">Books</a>
+        <a th:href="@{/admin/users}" sec:authorize="hasRole('ADMIN')">Users</a>
+    </nav>
+</div>
+</body>
+</html>

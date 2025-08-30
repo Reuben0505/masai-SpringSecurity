@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>About - Library Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>About Our Library</h1>
+    </header>
+
+    <main>
+        <div class="about-content">
+            <h2>Library Management System</h2>
+            <p>Our digital library management system provides comprehensive book management and reservation services.</p>
+
+            <h3>Features:</h3>
+            <ul>
+                <li>Public book catalog browsing</li>
+                <li>Student book reservations</li>
+                <li>Librarian book management</li>
+                <li>Administrative controls</li>
+            </ul>
+
+            <h3>Contact Information:</h3>
+            <p>Email: info@library.com</p>
+            <p>Phone: +1-555-LIBRARY</p>
+        </div>
+    </main>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/books/public}">Public Catalog</a>
+        <a th:href="@{/login}">Login</a>
+    </nav>
+</div>
+</body>
+</html>

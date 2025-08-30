@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Users - Admin Panel</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>User Management</h1>
+    </header>
+
+    <table class="users-table">
+        <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Roles</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.username}"></td>
+            <td th:text="${user.email}"></td>
+            <td th:text="${#strings.listJoin(user.roles, ', ')}"></td>
+            <td>
+                        <span th:text="${user.active ? 'Active' : 'Inactive'}"
+                              th:class="${user.active ? 'status-active' : 'status-inactive'}"></span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/admin/reports}">Reports</a>
+    </nav>
+</div>
+</body>
+</html>
+\

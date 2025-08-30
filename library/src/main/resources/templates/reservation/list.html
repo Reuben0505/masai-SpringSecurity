@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Reservations - Library Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Book Reservations</h1>
+    </header>
+
+    <table class="reservations-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Book ID</th>
+            <th>Username</th>
+            <th>Reservation Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="reservation : ${reservations}">
+            <td th:text="${reservation.id}"></td>
+            <td th:text="${reservation.bookId}"></td>
+            <td th:text="${reservation.username}"></td>
+            <td th:text="${#temporals.format(reservation.reservationDate, 'yyyy-MM-dd HH:mm')}"></td>
+            <td>
+                        <span th:text="${reservation.status}"
+                              th:class="${reservation.status == 'APPROVED' ? 'status-approved' :
+                                        reservation.status == 'REJECTED' ? 'status-rejected' : 'status-pending'}"></span>
+            </td>
+            <td th:if="${reservation.status == 'PENDING'}">
+                <form th:action="@{/reservations/{id}/approve(id=${reservation.id})}" method="post" style="display:inline;">
+                    <input type="hidden" name="approved" value="true">
+                    <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                </form>
+                <form th:action="@{/reservations/{id}/approve(id=${reservation.id})}" method="post" style="display:inline;">
+                    <input type="hidden" name="approved" value="false">
+                    <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                </form>
+            </td>
+            <td th:unless="${reservation.status == 'PENDING'}">
+                <span th:text="${reservation.status}"></span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/books}">Books</a>
+    </nav>
+</div>
+</body>
+</html>
